@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOWTY x OPTIMIZER | Gaming Sensi & FPS Optimization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #070709;
+      --bg-card: #111116;
+      --bg-card-highlight: #16090c;
+      --accent: #ff1e38;
+      --accent-dark: #b80d22;
+      --accent-glow: rgba(255, 30, 56, 0.35);
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 30, 56, 0.14), transparent 55%),
+        linear-gradient(to bottom, #070709, #09090c);
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 7, 9, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--text-main);
+    }
+
+    nav a.active {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 4px;
+    }
+
+    /* Hero / Pricing Section */
+    .pricing-section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+      text-align: center;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 48px;
+      font-size: 1rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 30, 56, 0.45);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .card.featured {
+      background: linear-gradient(180deg, #1b090d 0%, #100c0e 100%);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 35px var(--accent-glow);
+    }
+
+    .badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      min-height: 28px;
+    }
+
+    .badge {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .badge.outline {
+      background: rgba(255, 30, 56, 0.14);
+      border: 1px solid rgba(255, 30, 56, 0.5);
+      color: #ff6b7c;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 30, 56, 0.12);
+      border: 1px solid rgba(255, 30, 56, 0.3);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .price-box {
+      padding: 18px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 24px;
+    }
+
+    .price {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-left: 4px;
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 28px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: #e4e4e7;
+    }
+
+    .check {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 20px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Info & Contact Section */
+    .info-section {
+      max-width: 1040px;
+      margin: 0 auto 72px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .info-box h3 {
+      font-family: 'Chakra Petch', sans-serif;
+      text-transform: uppercase;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .info-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">NOWTY <span>x</span> OPTIMIZER</a>
+      <nav>
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#pricing" class="active">Pricing</a>
+        <a href="#community">Community</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="pricing" class="pricing-section">
+      <div class="section-tag">NOWTY x OPTIMIZER</div>
+      <h1>CHOOSE YOUR <span>PLATFORM</span></h1>
+      <p class="subtitle">
+        Smooth aim, responsive controls, and clean FPS optimization built for Mobile and PC players.
+      </p>
+
+      <div class="cards-grid">
+        <!-- MOBILE CARD -->
+        <div class="card">
+          <div>
+            <div class="badges">
+              <span class="badge outline">ANDROID / MOBILE</span>
+            </div>
+
+            <div class="icon-box" aria-hidden="true">
+              <!-- Mobile SVG -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="2" width="12" height="20" rx="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+
+            <h2 class="card-title">MOBILE SENSI &amp; TWEAK</h2>
+            <div class="card-sub">CUSTOMIZED MOBILE CONFIGURATION</div>
+
+            <div class="price-box">
+              <div class="price">LKR 1,500<span>.00</span></div>
+            </div>
+
+            <ul class="features">
+              <li><span class="check">&#10003;</span> Custom sensitivity tailored to your device</li>
+              <li><span class="check">&#10003;</span> Clean drag &amp; aim consistency</li>
+              <li><span class="check">&#10003;</span> Balanced control &amp; touch response</li>
+              <li><span class="check">&#10003;</span> Fast setup &amp; guidance</li>
+            </ul>
+          </div>
+
+          <a href="#community" class="btn" onclick="selectPlan('Mobile Pack - LKR 1,500')">Get Mobile Pack</a>
+        </div>
+
+        <!-- PC CARD -->
+        <div class="card featured">
+          <div>
+            <div class="badges">
+              <span class="badge">PC OPTIMIZATION</span>
+              <span class="badge outline">MOST POPULAR</span>
+            </div>
+
+            <div class="icon-box" aria-hidden="true">
+              <!-- PC Monitor SVG -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="17" x2="12" y2="21" />
+              </svg>
+            </div>
+
+            <h2 class="card-title">PC SENSI &amp; OPTIMIZER</h2>
+            <div class="card-sub">COMPLETE SENSI &amp; FPS PACK</div>
+
+            <div class="price-box">
+              <div class="price">LKR 2,500<span>.00</span></div>
+            </div>
+
+            <ul class="features">
+              <li><span class="check">&#10003;</span> Full PC &amp; emulator/game sensitivity setup</li>
+              <li><span class="check">&#10003;</span> Higher FPS &amp; reduced stutter tweaks</li>
+              <li><span class="check">&#10003;</span> Low input lag &amp; smooth aiming</li>
+              <li><span class="check">&#10003;</span> Step-by-step optimization support</li>
+            </ul>
+          </div>
+
+          <a href="#community" class="btn" onclick="selectPlan('PC Pack - LKR 2,500')">Get PC Pack</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="info-section">
+      <div class="info-box">
+        <h3>What We Optimize</h3>
+        <p id="selected-plan-text">
+          Precision sensitivity tuning, frame-time stability, and clean performance profiles for Mobile and PC setups.
+        </p>
+      </div>
+
+      <div id="community" class="info-box">
+        <h3>Order &amp; Support</h3>
+        <p>
+          Replace this text with your WhatsApp, Discord, or Telegram link so buyers can contact <strong>NOWTY x OPTIMIZER</strong> directly.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> NOWTY x OPTIMIZER. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function selectPlan(planName) {
+      const target = document.getElementById("selected-plan-text");
+      target.innerHTML = `Selected package: <strong>${planName}</strong>. Contact NOWTY x OPTIMIZER with your device details to get started.`;
+    }
+  </script>
+</body>
+</html>
